@@ -76,6 +76,9 @@ RUN npm install -g @googleworkspace/cli
 # Install Codex CLI (https://github.com/openai/codex)
 RUN npm install -g @openai/codex
 
+# Install Obsidian Headless CLI (for Obsidian Sync without desktop app)
+RUN npm install -g obsidian-headless
+
 WORKDIR /app
 # Wrapper deps
 COPY package.json ./
