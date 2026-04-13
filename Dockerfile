@@ -76,6 +76,18 @@ RUN npm install -g @googleworkspace/cli
 # Install Codex CLI (https://github.com/openai/codex)
 RUN npm install -g @openai/codex
 
+# Install Obsidian Headless CLI for syncing Obsidian vaults (https://www.npmjs.com/package/obsidian-headless)
+RUN npm install -g obsidian-headless
+
+# Install Go (needed to build goated and Go-based agent tools)
+ARG GO_VERSION=1.25.9
+RUN curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz" | tar -C /usr/local -xz
+ENV PATH="/usr/local/go/bin:/root/go/bin:${PATH}"
+
+# Install Traveler CLI for Google Flights search (https://github.com/alan-botts/traveler)
+RUN go install github.com/alan-botts/traveler@latest \
+  && mv /root/go/bin/traveler /usr/local/bin/travel
+
 WORKDIR /app
 # Wrapper deps
 COPY package.json ./
